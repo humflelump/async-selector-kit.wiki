@@ -23,7 +23,7 @@ import { createAsyncSelectorResults } from "async-selector-kits";
 
 // Your real request code goes here. This is just for example.
 const getEmployees = searchText => {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     const database = ["Mark Metzger", "Steve Miller"];
     setTimeout(() => {
       resolve(database.filter(name => searchText.includes(name)));
@@ -41,3 +41,31 @@ const [employees, isLoading, error] = createAsyncSelectorResults({
 // isLoading(state) return a boolean for if the async function is pending
 // error(state) returns the error created by async function or null if there was no error
 ```
+
+# API
+
+## createAsyncSelectorResults(params, selectors): [value, waiting, error]
+This is the main function exposed by the library. It provides the basic functionality for creating async selectors. 
+
+### Example
+```js
+const [employees, isLoading, error] = createAsyncSelectorResults({
+  async: getEmployees,
+  id: 'myFirstAsyncSelector',
+  defaultValue: [],
+  onResolve: employees => console.log(employees),
+  onReject: error => console.log(error),
+  onCancel: cancelledPromise => console.log(cancelledPromise),
+  throttle: f => _.debounce(f, 250),
+  shouldUseAsync: text => text !== '',
+}, [state => state.searchText]);
+```
+
+### selectors
+The second parameter is an array of selectors to be used to generate the value passed into the async function.
+
+### params.async
+
+
+
+
