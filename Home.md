@@ -7,9 +7,13 @@ This library is built on top of [async-selector](https://github.com/humflelump/a
 yarn add async-selector-kit
 ```
 # Glossary
-* [Getting Started](https://github.com/humflelump/async-selector-kit/wiki#getting-started)
 * [createAsyncSelectorResults()](https://github.com/humflelump/async-selector-kit/wiki#createasyncselectorresultsparams-selectors-value-waiting-error-forceupdate)
-
+* [createThrottledSelector](https://github.com/humflelump/async-selector-kit/wiki#createthrottledselectorselectors-func-throttler-id-selector)
+* [throttleSelector()](https://github.com/humflelump/async-selector-kit/wiki#throttleselectorselector-throttler-id-selector)
+* [createAsyncSelectorWithCache](https://github.com/humflelump/async-selector-kit/wiki#createasyncselectorwithcacheparams-selectors-value-waiting-error-forceupdate)
+* [useDispatch()](https://github.com/humflelump/async-selector-kit/wiki#usedispatchdispatcher-function-id-string-void)
+* [createReducer()](https://github.com/humflelump/async-selector-kit/wiki#createreducer-state---action--state)
+* [Miscellaneous](https://github.com/humflelump/async-selector-kit/wiki#miscellaneous)
 
 # Getting Started
 Before creating new async selectors, you must do two things. You must provide a reference to a dispatch function so re-render actions can be generated. You must have your reducer handle these actions.
