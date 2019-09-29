@@ -1,5 +1,5 @@
 This library is built on top of [async-selector](https://github.com/humflelump/async-selector). The goal of this library is:
-1. **Provide a set of opinionated functions to simplify development using async-selector**
+1. **Provide a set of functions to simplify development using async-selector**
 2. **Ensure these functions are well tested and have full typescript support**
 
 # Getting Started
