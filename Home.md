@@ -44,12 +44,12 @@ const [employees, isLoading, error] = createAsyncSelectorResults({
 
 # API
 
-## createAsyncSelectorResults(params, selectors): [value, waiting, error]
+## createAsyncSelectorResults(params, selectors): [value, waiting, error, forceUpdate]
 This is the main function exposed by the library, and it provides the basic functionality for creating async selectors. The basic idea is that you pass in a list of selectors and an async function (instead of a normal function as in reselect). It outputs three selectors to access the result of the function. Whenever, the promise resolves or rejects, an action is dispatched behind the scenes which triggers the application to render the new data.
 
 ### Example
 ```js
-const [employees, isLoading, error] = createAsyncSelectorResults({
+const [employees, isLoading, error, forceUpdate] = createAsyncSelectorResults({
   async: getEmployees,
   id: 'myFirstAsyncSelector',
   defaultValue: [],
@@ -88,7 +88,7 @@ This provides a method for limiting how often the async function is called. For 
 ### shouldUseAsync?: (...values) => boolean
 This provides a method to stop calling the async function if some condition is not met. If this returns false, the async selector will be in the waiting state. The return values of the selectors are passed into this function.
 
-### Return Values
+### Return Values:
 
 ### value: (state: State) => Result | DefaultValue
 A selector used to access the return value of the async function. If there was no return value yet, it will return the defaultValue (or empty list if that was not defined).
@@ -98,5 +98,8 @@ A selector used to access if the promise is in the pending state
 
 ### error: (state: State) => Error | null
 A Selector used to access the error the promise returned. It returns null if the promise did not reject.
+
+### forceUpdate: (state: State) => void
+This will force the async function to be called even if the state was not changed. This is useful if you know the data in the database has changed.
 
 
