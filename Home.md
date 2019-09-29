@@ -2,6 +2,10 @@ This library is built on top of [async-selector](https://github.com/humflelump/a
 1. **Provide a set of functions to simplify development using async-selector**
 2. **Ensure these functions are well tested and have full typescript support**
 
+# Installation
+```
+yarn add async-selector-kit
+```
 # Getting Started
 Before creating new async selectors, you must do two things. You must provide a reference to a dispatch function so re-render actions can be generated. You must have your reducer handle these actions.
 ```js
