@@ -102,4 +102,25 @@ A Selector used to access the error the promise returned. It returns null if the
 ### forceUpdate: (state: State) => void
 This will force the async function to be called even if the state was not changed. This is useful if you know the data in the database has changed.
 
+## createThrottledSelector(selectors, func, throttler, id?): selector
+A powerful technique async selectors allow you to use is delaying expensive calculations so they don't negative effect user experience. This function is very similar to reselect's createSelector except you pass in an additional throttle function. When the expensive function is ready to be computed, a re-render action will be dispatched.
 
+### Example
+```js
+import { createThrottledSelector } from "async-selector-kit";
+import _ from "underscore";
+
+function expensiveFunction(text) {
+  for (let i = 0; i < 100000; i++) {
+    text += text;
+  }
+  return text;
+}
+
+export const text100000 = createThrottledSelector(
+  [state => state.searchText],
+  expensiveFunction,
+  f => _.debounce(f, 500),
+  'myThrottledSelector'
+);
+```
