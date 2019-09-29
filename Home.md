@@ -6,6 +6,11 @@ This library is built on top of [async-selector](https://github.com/humflelump/a
 ```
 yarn add async-selector-kit
 ```
+# Glossary
+* [Getting Started](https://github.com/humflelump/async-selector-kit/wiki#getting-started)
+* [createAsyncSelectorResults()](https://github.com/humflelump/async-selector-kit/wiki#createasyncselectorresultsparams-selectors-value-waiting-error-forceupdate)
+
+
 # Getting Started
 Before creating new async selectors, you must do two things. You must provide a reference to a dispatch function so re-render actions can be generated. You must have your reducer handle these actions.
 ```js
