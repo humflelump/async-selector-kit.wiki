@@ -117,7 +117,8 @@ function expensiveFunction(text) {
   return text;
 }
 
-// The calculation will only be triggered if searchText hasn't changed for 500ms
+// The calculation will only be triggered if searchText hasn't changed for 500ms (the first calculation will be done no matter what)
+// the selector will return the last computed value
 export const text100000 = createThrottledSelector(
   [state => state.searchText],
   expensiveFunction,
