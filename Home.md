@@ -4,7 +4,7 @@ This library is built on top of [async-selector](https://github.com/humflelump/a
 
 # Getting Started
 Before creating new async selectors, you must do two things. You must provide a reference to a dispatch function so re-render actions can be generated. You must have your reducer handle these actions.
-```javascript
+```js
 import { combineReducers, createStore } from "redux";
 import { useDispatch, createReducer } from "async-selector-kit";
 
@@ -18,7 +18,7 @@ useDispatch(store.dispatch);
 ```
 
 With that set up, you can start creating async selectors. Here is basic example:
-```javascript
+```js
 import { createAsyncSelectorResults } from "async-selector-kits";
 
 // Your real request code goes here. This is just for example.
@@ -61,11 +61,32 @@ const [employees, isLoading, error] = createAsyncSelectorResults({
 }, [state => state.searchText]);
 ```
 
-### selectors
+### selectors: Selector[] = []
 The second parameter is an array of selectors to be used to generate the value passed into the async function.
 
-### params.async
+### params.async: (...values) => Promise
+The async function used to generate the returned selectors. The return values of the selectors are passed into the function and it will be all any time any of the values changes.
 
+### id?: string
+An identifier which will be passed into the generated actions and is useful for debugging. The id must be unique.
+
+### defaultValue: any = []
+If the promise has not yet resolved, this value will be returned instead.
+
+### onResolve?: (result: AsyncReturn) => void
+A callback for when the promise resolved. This is called after the action was dispatched.
+
+### onReject?: (error: Error) => void
+A callback for when the promise rejects. This is called after the action was dispatched.
+
+### onCancel?: (promise: Promise) => void
+A callback for when a promise is cancelled because a new promise was generated before the first one finished.
+
+### throttle?: (f: Function) => Function
+This provides a method for limiting how often the async function is called. For example, you might want to debounce queries so the server only gets a request after the user stops typing. Commonly, this will be achieved using lodash's debounce and throttle functions.
+
+### shouldUseAsync?: (...values) => boolean
+This provides a method to stop calling the async function if some condition is not met. If this returns false, the async selector will be in the waiting state. The return values of the selectors are passed into this function.
 
 
 
