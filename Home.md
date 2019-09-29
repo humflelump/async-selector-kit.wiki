@@ -249,7 +249,7 @@ const loggerMiddleware = store => next => action => {
   let result = next(action)
   if (action.type === PROMISE_REJECTED) {
     // Alternatively, you could show the error to the user by dispatching another action, or send the actions to a DB.
-    console.log(action)
+    console.log(action.error)
   }
   return result
 }
