@@ -103,7 +103,7 @@ A Selector used to access the error the promise returned. It returns null if the
 This will force the async function to be called even if the state was not changed. This is useful if you know the data in the database has changed.
 
 ## createThrottledSelector(selectors, func, throttler, id?): selector
-A powerful technique async selectors allow you to use is delaying expensive calculations so they don't negative effect user experience. This function is very similar to reselect's createSelector except you pass in an additional throttle function. When the expensive function is ready to be computed, a re-render action will be dispatched.
+A powerful technique async selectors allow you to use is delaying expensive calculations so they don't negative effect user experience. This function is very similar to reselect's createSelector except you pass in an additional throttle function. When the expensive function is ready to be computed, a re-render action will be dispatched. If the function is very expensive, you may want to consider using an async function that calls a web worker instead so it is non-blocking.
 
 ### Example
 ```js
@@ -111,7 +111,7 @@ import { createThrottledSelector } from "async-selector-kit";
 import _ from "underscore";
 
 function expensiveFunction(text) {
-  for (let i = 0; i < 100000; i++) {
+  for (let i = 0; i < 10000; i++) {
     text += text;
   }
   return text;
@@ -119,10 +119,35 @@ function expensiveFunction(text) {
 
 // The calculation will only be triggered if searchText hasn't changed for 500ms (the first calculation will be done no matter what)
 // the selector will return the last computed value
-export const text100000 = createThrottledSelector(
+export const text10000 = createThrottledSelector(
   [state => state.searchText],
   expensiveFunction,
   f => _.debounce(f, 500),
   'myThrottledSelector'
 );
+```
+
+## throttleSelector(selector, throttler, id?): selector
+This function is slightly different from createThrottledSelector and is useful for when you need both the original selector and a throttled version of it. For example you might want to do an expensive calculation after the user is done typing but you don't want to make the textfield rendering debounced.
+
+### Example
+```js
+import { throttleSelector } from "async-selector-kit";
+import _ from "underscore";
+import { createSelector } from "reselect";
+
+function expensiveFunction(text) {
+  for (let i = 0; i < 10000; i++) {
+    text += text;
+  }
+  return text;
+}
+
+// This selector can be used by the textfield component
+const getText = state => state.searchText;
+
+const throttledText = throttleSelector(getText, f => _.debounce(f, 250), 'getText');
+
+// This selector will only re-compute if the user hasn't typed for 250ms.
+const text10000 = createSelector([throttledText], expensiveFunction);
 ```
