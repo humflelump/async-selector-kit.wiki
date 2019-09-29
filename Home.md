@@ -45,7 +45,7 @@ const [employees, isLoading, error] = createAsyncSelectorResults({
 # API
 
 ## createAsyncSelectorResults(params, selectors): [value, waiting, error]
-This is the main function exposed by the library. It provides the basic functionality for creating async selectors. 
+This is the main function exposed by the library, and it provides the basic functionality for creating async selectors. The basic idea is that you pass in a list of selectors and an async function (instead of a normal function as in reselect). It outputs three selectors to access the result of the function. Whenever, the promise resolves or rejects, an action is dispatched behind the scenes which triggers the application to render the new data.
 
 ### Example
 ```js
