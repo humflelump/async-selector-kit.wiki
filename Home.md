@@ -254,3 +254,23 @@ const loggerMiddleware = store => next => action => {
   return result
 }
 ```
+
+## Miscellaneous
+
+### createThrottledSelectorResults(selectors, func, throttleFunc, id?): [getValue, waiting]
+Exact same as createThrottledSelector() except it returns a tuple containing both the value and the waiting state
+
+### throttleSelectorResults(selector, throttleFunc, id?): [getValue, waiting]
+Exact same as throttleSelector() except it returns a tuple containing both the value and the waiting state
+
+### promiseResolved(result: any, took: number, id? string): ActionObject
+Generates an action object representing a promise resolution
+
+### promiseRejected(error: any, id?: string: ActionObject
+Generates an action object representing a promise rejection
+
+### createSelector(...selectors, func): Selector
+A re-export from the reselect library
+
+### createAsyncSelector(params, ...selectors): Selector
+A re-export from the async-selector library
