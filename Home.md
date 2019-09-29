@@ -224,10 +224,10 @@ const rootReducer = combineReducers({
 Alternatively, an example without using createReducer():
 ```js
 import { combineReducers } from "redux";
-import { createReducer, PROMISE_RESOLVED, PROMISE_REJECTED } from "async-selector-kit";
+import { PROMISE_RESOLVED, PROMISE_REJECTED } from "async-selector-kit";
 
 const subReducers = combineReducers({
-  // Your other sub-reducers go here ...
+  // Your sub-reducers go here ...
 });
 
 const rootReducer = (state, action) => {
@@ -235,5 +235,18 @@ const rootReducer = (state, action) => {
     return { ...state };
   }
   return subReducers(state, action);
+}
+```
+An example showing how you can log errors generated async selectors. If find yourself consistently triggering custom side-effects, you may want to consider a different pattern would better suit your needs for those situations.
+```js
+import { PROMISE_REJECTED } from "redux-starter-kit";
+
+const loggerMiddleware = store => next => action => {
+  let result = next(action)
+  if (action.type === PROMISE_REJECTED) {
+    // Alternatively, you could show the error to the user, or send the logs to a DB.
+    console.log(action)
+  }
+  return result
 }
 ```
