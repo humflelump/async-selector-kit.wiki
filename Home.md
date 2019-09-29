@@ -1,0 +1,43 @@
+This library is built on top of [async-selector](https://github.com/humflelump/async-selector). The goal of this library is:
+1. **Provide a set of opinionated functions to simplify development using async-selector**
+2. **Ensure these functions are well tested and have full typescript support**
+
+# Getting Started
+Before creating new async selectors, you must do two things. You must provide a reference to a dispatch function so re-render actions can be generated. You must have your reducer handle these actions.
+```javascript
+import { combineReducers, createStore } from "redux";
+import { useDispatch, createReducer } from "async-selector-kit";
+
+const rootReducer = combineReducers({
+  // Your other sub-reducers go here ...
+  AsyncSelector: createReducer(),
+});
+
+export const store = createStore(rootReducer);
+useDispatch(store.dispatch);
+```
+
+With that set up, you can start creating async selectors. Here is basic example:
+```javascript
+import { createAsyncSelectorResults } from "async-selector-kits";
+
+// Your real request code goes here. This is just for example.
+const getEmployees = searchText => {
+  return new Promise((resolve, reject) => {
+    const database = ["Mark Metzger", "Steve Miller"];
+    setTimeout(() => {
+      resolve(database.filter(name => searchText.includes(name)));
+    }, 1000);
+  });
+};
+
+const [employees, isLoading, error] = createAsyncSelectorResults({
+  async: getEmployees,
+  id: 'myFirstAsyncSelector',
+  defaultValue: []
+}, [state => state.searchText]);
+
+// employees(state) returns the last value returned from the async function or the defaultValue if it has not yet successfully returned a value
+// isLoading(state) return a boolean for if the async function is pending
+// error(state) returns the error created by async function or null if there was no error
+```
