@@ -173,6 +173,30 @@ console.log(status) // { cancelled: false, onCancel: Function, promise: Promise 
 console.log(loadingSelector()) // false
 ```
 
+### selectors: Selector[] = []
+list of selectors whose results are injected into the provided function.
+
+### params.id?: string
+an id that is passed into actions created by the library
+
+### params.throttle?: (f: Function) => Function
+an optional function that can prevent too many requests being made
+
+### params.async: (store: ReduxStore, status: Status, ...selectorResults) => (...passedParams) => Promise 
+async function to be executed. The status contains an id (if the promise was generated), the cancelled status (it will be true if another action was fired before the first finished), onCancel callaback, and the actual promise.
+
+### Outputs:
+
+### action: (...params) => Status
+The action function. You can pass in any parameters
+
+### loadingSelector: () => boolean
+True if the most recent action has resolved or rejected
+
+### errorSelector: () => undefined | any
+The rejected value of the promise if any
+
+
 ## createThrottledSelector(selectors, func, throttler, id?): selector
 A powerful technique async selectors allow you to use is delaying expensive calculations so they don't negative effect user experience. This function is very similar to reselect's createSelector except you pass in an additional throttle function. When the expensive function is ready to be computed, a re-render action will be dispatched. If the function is very expensive, you may want to consider using an async function that calls a web worker instead so it is non-blocking.
 
