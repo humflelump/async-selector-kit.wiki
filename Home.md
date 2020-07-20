@@ -9,6 +9,7 @@ yarn add async-selector-kit
 # Glossary
 * [createAsyncSelectorResults()](https://github.com/humflelump/async-selector-kit/wiki#createasyncselectorresultsparams-selectors-value-waiting-error-forceupdate)
 * [createAsyncAction()](https://github.com/humflelump/async-selector-kit/wiki#createasyncaction-selectors-func-throttler-id-action-loadingselector-errorselector)
+* [createSubscription()](https://github.com/humflelump/async-selector-kit/wiki#createsubscriptionid-onsubscribe-onunsubscribe-oninputschanged-onselectorcalled-selector-setter)
 * [createThrottledSelector()](https://github.com/humflelump/async-selector-kit/wiki#createthrottledselectorselectors-func-throttler-id-selector)
 * [throttleSelector()](https://github.com/humflelump/async-selector-kit/wiki#throttleselectorselector-throttler-id-selector)
 * [createAsyncSelectorWithCache()](https://github.com/humflelump/async-selector-kit/wiki#createasyncselectorwithcacheparams-selectors-value-waiting-error-forceupdate)
