@@ -18,16 +18,20 @@ yarn add async-selector-kit
 # Getting Started
 Before creating new async selectors, you must do two things. You must provide a reference to a dispatch function so re-render actions can be generated. You must have your reducer handle these actions.
 ```js
-import { combineReducers, createStore } from "redux";
-import { useDispatch, createReducer } from "async-selector-kit";
+import { combineReducers, createStore, applyMiddleware } from "redux";
+import { createMiddleware, createReducer } from "async-selector-kit";
 
 const rootReducer = combineReducers({
   // Your other sub-reducers go here ...
   AsyncSelector: createReducer(),
 });
 
-export const store = createStore(rootReducer);
-useDispatch(store.dispatch);
+const middlewares = [
+  // your other middleware goes here ...
+  createMiddleware(),
+];
+
+export const store = createStore(rootReducer, applyMiddleware(...middlewares));
 ```
 
 With that set up, you can start creating async selectors. Here is basic example:
@@ -115,6 +119,60 @@ A Selector used to access the error the promise returned. It returns null if the
 ### forceUpdate: (state: State) => void
 This will force the async function to be called even if the state was not changed. This is useful if you know the data in the database has changed.
 
+## createAsyncAction: (selectors, func, throttler, id?: [action, loadingSelector, errorSelector]
+A very common problem in app development is doing async operations with side-effects like saving some data to a database. This library provides provides a convenient, boilerplate-free way of doing this. You can cancel and throttle the action easily, and you are provided with selectors exposing the error and loading states of the promise. And since it isn't reliant on middleware, it code-splits effectively unlike other common approaches.
+
+### Example 1
+```js
+import { createAsyncAction } from 'async-selector-kit';
+import { sendMessage } from './api';
+
+const getMessage = state => state.message;
+
+const [action, loadingSelector, errorSelector] = createAsyncAction({
+  id: 'sendMessage',
+  async: (store, status) => async () => {
+     status.onCancel = () => sendMessage.abort();
+     const message = getMessage(store.getState());
+     await sendMessage(message);
+  }
+});
+console.log(loadingSelector()) // false
+console.log(errorSelector()) // undefined
+const status = action()
+console.log(status) // { id: 1, cancelled: false, onCancel: Function, promise: Promise }
+console.log(loadingSelector()) // true
+action()
+console.log(status) // { id: 1, cancelled: true, onCancel: Function, promise: Promise }
+console.log(loadingSelector()) // true
+```
+
+You can also pass parameters to the action and inject the results of selectors.
+
+### Example 2
+```js
+import { createAsyncAction } from 'async-selector-kit';
+import { sendMessage } from './api';
+
+const getMessage = state => state.message;
+
+const [action, loadingSelector, errorSelector] = createAsyncAction({
+  id: 'sendMessage',
+  async: (store, status, message) => async (upperCase) => {
+     const newMessage = upperCase ? message.toUpperCase() : message;
+     await sendMessage(newMessage);
+  },
+  throttle: f => debounce(f, 500),
+}, [getMessage]);
+console.log(loadingSelector()) // false
+console.log(errorSelector()) // undefined
+const status = action(true)
+action(true)
+// The promise hasn't been started because the debounce
+console.log(status) // { cancelled: false, onCancel: Function, promise: Promise }
+console.log(loadingSelector()) // false
+```
+
 ## createThrottledSelector(selectors, func, throttler, id?): selector
 A powerful technique async selectors allow you to use is delaying expensive calculations so they don't negative effect user experience. This function is very similar to reselect's createSelector except you pass in an additional throttle function. When the expensive function is ready to be computed, a re-render action will be dispatched. If the function is very expensive, you may want to consider using an async function that calls a web worker instead so it is non-blocking.
 
@@ -201,7 +259,7 @@ const [getValue, waiting, error] = createAsyncSelectorWithCache(
   [state => state.name]
 )
 ```
-## useDispatch(dispatcher: Function, id?: string): void
+## useDispatch(dispatcher: Function, id?: string): void  *** Deprecated ***
 This function gives the package the ability to dispatch actions. Not calling useDispatch() will cause an error to be thrown. If you would like to pass a dispatch function to a specific async selector, you can use the optional id parameter.
 
 ### Example
