@@ -116,9 +116,10 @@ The final parameter of the "async" callback is a status object ```{cancelled: bo
 import { createAsyncSelectorResults, cancellable, abortableFetch } from 'async-selector-kit';
 import _ from 'lodash';
 
-const [employees, isLoading, error, forceUpdate] = createAsyncSelectorResults(
+const [employees] = createAsyncSelectorResults(
   {
     async: async (text, status) => {
+      status.onCancel = () => console.log('Cancelled Request', text);
       const response = await abortableFetch(status, fetch)('/employees');
       if (status.cancelled) return [];
       return await resp.json();
