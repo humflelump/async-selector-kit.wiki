@@ -111,7 +111,7 @@ const [employees, isLoading, error, forceUpdate] = createAsyncSelectorResults(
 ```
 
 ### Example 2 (Managing Request Cancellation)
-The final parameter of the "async" callback is a status object (```{cancelled: boolean, onCancel: () => void}```). If the existing promise is pending and a new promise is generated, the cancelled flag will be updated to true and onCancel() will be called. You can use this to halt promises and even about network requests.
+The final parameter of the "async" callback is a status object ```{cancelled: boolean, onCancel: () => void}```. If the existing promise is pending and a new promise is generated, the cancelled flag will be updated to true and onCancel() will be called. You can use this to halt promises and even about network requests.
 ```js
 import { createAsyncSelectorResults, cancellable, abortableFetch } from 'async-selector-kit';
 import _ from 'lodash';
